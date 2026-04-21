@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Drawing;
 
-namespace lab5678
+namespace lab5678.Entities
 {
     /// <summary>
     /// Класс-сущность "Локомотив"
@@ -44,7 +44,7 @@ namespace lab5678
         /// <param name="weight">Вес</param>
         /// <param name="bodyColor">Цвет кузова</param>
         /// <param name="wheelsPerTruck">Кол-во колёс в тележке (2-4)</param>
-        public void Init(int speed, double weight, Color bodyColor, int wheelsPerTruck)
+        public EntityLocomotive(int speed, double weight, Color bodyColor, int wheelsPerTruck)
         {
             Speed = speed;
             Weight = weight;

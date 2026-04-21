@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Drawing;
+using lab5678.Drawings;
 
 namespace lab5678
 {
@@ -13,6 +14,7 @@ namespace lab5678
         private int? _canvasWidth;
         private int? _canvasHeight;
 
+        public DrawingLocomotive? DrawingLocomotive => _drawingLocomotive;
         /// <summary>
         /// Установка размеров полотна (обычно равно размерам PictureBox)
         /// </summary>
@@ -31,7 +33,6 @@ namespace lab5678
             if (!_canvasWidth.HasValue || !_canvasHeight.HasValue)
                 return false;
 
-            // Проверяем, что размеры объекта не превышают размеры поля
             if (locomotive.DrawingWidth > _canvasWidth.Value || locomotive.TotalDrawingHeight > _canvasHeight.Value)
                 return false;
 
@@ -48,12 +49,16 @@ namespace lab5678
                 return;
 
             int width = _drawingLocomotive.DrawingWidth;
-            int height = _drawingLocomotive.TotalDrawingHeight;
+            int height = _drawingLocomotive.TotalDrawingHeight; // высота от y вниз
+            int topOffset = _drawingLocomotive.TopOffset;
 
-            // Корректировка координат, чтобы объект не выходил за границы
+            // Верхняя граница: y - topOffset >= 0  =>  y >= topOffset
+            if (y < topOffset) y = topOffset;
+            // Левая граница
             if (x < 0) x = 0;
-            if (y < 0) y = 0;
+            // Правая граница
             if (x + width > _canvasWidth.Value) x = _canvasWidth.Value - width;
+            // Нижняя граница: y + height <= canvasHeight
             if (y + height > _canvasHeight.Value) y = _canvasHeight.Value - height;
 
             _drawingLocomotive.SetPosition(x, y);
@@ -94,7 +99,7 @@ namespace lab5678
 
                 case DirectionType.Up:
                     newY = currentY - step;
-                    if (newY < 0) return false;
+                    if (newY < _drawingLocomotive.TopOffset) return false;
                     _drawingLocomotive.MoveUp();
                     return true;
 

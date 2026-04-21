@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace lab5678
+namespace lab5678.Drawings
 {
     /// <summary>
     /// Направления движения объекта

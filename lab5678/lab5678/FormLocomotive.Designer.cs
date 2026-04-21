@@ -35,6 +35,9 @@
             buttonLeft = new Button();
             buttonCheckBorders = new Button();
             buttonCreateLocomotive = new Button();
+            comboBoxTarget = new ComboBox();
+            buttonCreateElectric = new Button();
+            buttonStep = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBoxLocomotive).BeginInit();
             SuspendLayout();
             // 
@@ -100,7 +103,7 @@
             // 
             buttonCheckBorders.Location = new Point(12, 12);
             buttonCheckBorders.Name = "buttonCheckBorders";
-            buttonCheckBorders.Size = new Size(94, 29);
+            buttonCheckBorders.Size = new Size(168, 29);
             buttonCheckBorders.TabIndex = 5;
             buttonCheckBorders.Text = "Проверка границ";
             buttonCheckBorders.UseVisualStyleBackColor = true;
@@ -111,17 +114,51 @@
             buttonCreateLocomotive.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             buttonCreateLocomotive.Location = new Point(12, 412);
             buttonCreateLocomotive.Name = "buttonCreateLocomotive";
-            buttonCreateLocomotive.Size = new Size(94, 29);
+            buttonCreateLocomotive.Size = new Size(168, 29);
             buttonCreateLocomotive.TabIndex = 6;
-            buttonCreateLocomotive.Text = "Создать";
+            buttonCreateLocomotive.Text = "Создать локомотив";
             buttonCreateLocomotive.UseVisualStyleBackColor = true;
             buttonCreateLocomotive.Click += buttonCreateLocomotive_Click;
+            // 
+            // comboBoxTarget
+            // 
+            comboBoxTarget.DropDownStyle = ComboBoxStyle.DropDownList;
+            comboBoxTarget.FormattingEnabled = true;
+            comboBoxTarget.Location = new Point(719, 12);
+            comboBoxTarget.Name = "comboBoxTarget";
+            comboBoxTarget.Size = new Size(151, 28);
+            comboBoxTarget.TabIndex = 7;
+            comboBoxTarget.SelectedIndexChanged += comboBoxTarget_SelectedIndexChanged;
+            comboBoxTarget.Items.AddRange(new object[] { "К центру", "К правому нижнему краю" });
+            // 
+            // buttonCreateElectric
+            // 
+            buttonCreateElectric.Location = new Point(186, 411);
+            buttonCreateElectric.Name = "buttonCreateElectric";
+            buttonCreateElectric.Size = new Size(168, 29);
+            buttonCreateElectric.TabIndex = 8;
+            buttonCreateElectric.Text = "Создать электровоз";
+            buttonCreateElectric.UseVisualStyleBackColor = true;
+            buttonCreateElectric.Click += buttonCreateElectric_Click;
+            // 
+            // buttonStep
+            // 
+            buttonStep.Location = new Point(804, 46);
+            buttonStep.Name = "buttonStep";
+            buttonStep.Size = new Size(66, 29);
+            buttonStep.TabIndex = 9;
+            buttonStep.Text = "Шаг";
+            buttonStep.UseVisualStyleBackColor = true;
+            buttonStep.Click += buttonStep_Click;
             // 
             // FormLocomotive
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(882, 453);
+            Controls.Add(buttonStep);
+            Controls.Add(buttonCreateElectric);
+            Controls.Add(comboBoxTarget);
             Controls.Add(buttonCreateLocomotive);
             Controls.Add(buttonCheckBorders);
             Controls.Add(buttonLeft);
@@ -147,5 +184,8 @@
         private Button buttonLeft;
         private Button buttonCheckBorders;
         private Button buttonCreateLocomotive;
+        private ComboBox comboBoxTarget;
+        private Button buttonCreateElectric;
+        private Button buttonStep;
     }
 }

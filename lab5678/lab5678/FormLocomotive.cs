@@ -1,4 +1,6 @@
-﻿using System;
+﻿using lab5678.Drawings;
+using lab5678.MovementStrategy;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,29 +9,56 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.Drawing;
+using System.Windows.Forms;
 
 namespace lab5678
 {
     public partial class FormLocomotive : Form
     {
+        private BaseTemplateMovement? _templateMovement;
         public FormLocomotive()
         {
             InitializeComponent();
             _canvas = new CanvasForLocomotive();
-            _canvas.SetPictureSize(pictureBoxLocomotive.Width,
-            pictureBoxLocomotive.Height);
+            _canvas.SetPictureSize(pictureBoxLocomotive.Width, pictureBoxLocomotive.Height);
             _checkBordersState = DirectionType.None;
+        }
+        private void CreateLocomotive(bool isElectric)
+        {
+            Random rnd = new Random();
+            DrawingLocomotive? locomotive = null;
+
+            int speed = rnd.Next(100, 300);
+            double weight = rnd.Next(1000, 3000);
+            Color bodyColor = Color.FromArgb(rnd.Next(256), rnd.Next(256), rnd.Next(256));
+            int wheels = rnd.Next(2, 5);
+
+            if (!isElectric)
+            {
+                locomotive = new DrawingLocomotive(speed, weight, bodyColor, wheels);
+            }
+            else
+            {
+                Color additionalColor = Color.FromArgb(rnd.Next(256), rnd.Next(256), rnd.Next(256));
+                bool pantograph = rnd.Next(2) == 1;
+                bool battery = rnd.Next(2) == 1;
+                locomotive = new DrawingElectricLocomotive(speed, weight, bodyColor, wheels,
+                    additionalColor, pantograph, battery);
+            }
+
+            if (_canvas.InsertLocomotive(locomotive))
+            {
+                _canvas.SetLocomotivePosition(rnd.Next(10, 100), rnd.Next(10, 100));
+                comboBoxTarget.Enabled = true;
+                comboBoxTarget.SelectedIndex = -1;
+                buttonStep.Enabled = false;
+                Draw();
+            }
         }
         private void buttonCreateLocomotive_Click(object sender, EventArgs e)
         {
-            Random random = new();
-            DrawingLocomotive locomotive = new();
-            locomotive.Init(random.Next(100, 300), random.Next(1000, 3000), Color.FromArgb(random.Next(0, 256), random.Next(0, 256), random.Next(0, 256)), random.Next(2,5));
-            if (_canvas.InsertLocomotive(locomotive))
-            {
-                _canvas.SetLocomotivePosition(random.Next(10, 100), random.Next(10, 100));
-                Draw();
-            }
+            CreateLocomotive(false);
         }
         /// <summary> 
         /// Проверка, что объект не выходит за границы при неверно заданных координатах
@@ -124,6 +153,43 @@ namespace lab5678
         /// </summary> 
         private void Draw() => pictureBoxLocomotive.Image = _canvas.DrawCanvas();
 
+        private void buttonCreateElectric_Click(object sender, EventArgs e)
+        {
+            CreateLocomotive(true);
+        }
 
+        private void comboBoxTarget_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (_canvas.DrawingLocomotive == null) return;
+
+            _templateMovement = comboBoxTarget.SelectedIndex switch
+            {
+                0 => new MoveToCenter(),
+                1 => new MoveToRightDownBorder(),
+                _ => null
+            };
+
+            if (_templateMovement != null)
+            {
+                var adapter = new MoveableAdapterLocomotive(_canvas.DrawingLocomotive);
+                _templateMovement.SetData(adapter, pictureBoxLocomotive.Width, pictureBoxLocomotive.Height);
+                comboBoxTarget.Enabled = false;
+                buttonStep.Enabled = true;
+            }
+        }
+
+        private void buttonStep_Click(object sender, EventArgs e)
+        {
+            if (_templateMovement == null) return;
+
+            _templateMovement.MakeStep();
+            if (_templateMovement.IsFinishReached)
+            {
+                comboBoxTarget.Enabled = true;
+                comboBoxTarget.SelectedIndex = -1;
+                buttonStep.Enabled = false;
+            }
+            Draw();
+        }
     }
 }

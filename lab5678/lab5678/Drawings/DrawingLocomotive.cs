@@ -1,78 +1,59 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Drawing;
+using lab5678.Entities;
 
-namespace lab5678
+namespace lab5678.Drawings
 {
-    /// <summary>
-    /// Класс, отвечающий за прорисовку и хранение позиции локомотива
-    /// </summary>
     public class DrawingLocomotive
     {
-        /// <summary>
-        /// Ссылка на объект-сущность
-        /// </summary>
-        private EntityLocomotive? _entityLocomotive;
+        protected EntityLocomotive? _entityLocomotive;
+        protected int? _startPosX;
+        protected int? _startPosY;
+
+        protected int _drawingWidth = 150;
+        protected int _drawingHeight = 50;
+        protected readonly int _wheelsOffsetDown = 20;
 
         /// <summary>
-        /// Левая координата прорисовки (X)
+        /// Выступ над координатой y (крышей). По умолчанию 0.
         /// </summary>
-        private int? _startPosX;
+        public virtual int TopOffset => 0;
 
         /// <summary>
-        /// Верхняя координата прорисовки (Y)
+        /// Полная высота от крыши (y) до нижней точки колёс.
         /// </summary>
-        private int? _startPosY;
+        public virtual int TotalDrawingHeight => _drawingHeight + _wheelsOffsetDown;
 
-        /// <summary>
-        /// Ширина области прорисовки (фиксированная, не более 150)
-        /// </summary>
-        private readonly int _drawingWidth = 150;
-
-        /// <summary>
-        /// Высота области прорисовки (фиксированная, не более 150)
-        /// </summary>
-        private readonly int _drawingHeight = 50;
-
-        // Выступ колёс вниз (подвеска + диаметр)
-        private readonly int _wheelsOffsetDown = 20;
-
-        /// <summary>
-        /// Реальная высота объекта с учётом колёс (для проверки границ)
-        /// </summary>
-        public int TotalDrawingHeight => _drawingHeight + _wheelsOffsetDown;
-
-        // Открытые свойства для доступа к закрытым полям
         public int? PosX => _startPosX;
         public int? PosY => _startPosY;
         public double? LocomotiveStep => _entityLocomotive?.Step;
         public int DrawingWidth => _drawingWidth;
         public int DrawingHeight => _drawingHeight;
 
-        /// <summary>
-        /// Инициализация прорисовки (создаётся сущность и сбрасываются координаты)
-        /// </summary>
-        public void Init(int speed, double weight, Color bodyColor, int wheelsPerTruck)
+        private DrawingLocomotive()
         {
-            _entityLocomotive = new EntityLocomotive();
-            _entityLocomotive.Init(speed, weight, bodyColor, wheelsPerTruck);
             _startPosX = null;
             _startPosY = null;
         }
 
-        /// <summary>
-        /// Установка начальной позиции рисования
-        /// </summary>
+        public DrawingLocomotive(int speed, double weight, Color bodyColor, int wheelsPerTruck)
+            : this()
+        {
+            _entityLocomotive = new EntityLocomotive(speed, weight, bodyColor, wheelsPerTruck);
+        }
+
+        protected DrawingLocomotive(int width, int height) : this()
+        {
+            _drawingWidth = width;
+            _drawingHeight = height;
+        }
+
         public void SetPosition(int x, int y)
         {
             _startPosX = x;
             _startPosY = y;
         }
 
-        // Методы перемещения (изменяют координаты на величину шага)
         public void MoveLeft()
         {
             if (_entityLocomotive == null || !_startPosX.HasValue) return;
@@ -97,10 +78,7 @@ namespace lab5678
             _startPosY += (int)_entityLocomotive.Step;
         }
 
-        /// <summary>
-        /// Отрисовка локомотива на переданном объекте Graphics
-        /// </summary>
-        public void DrawTransport(Graphics g)
+        public virtual void DrawTransport(Graphics g)
         {
             if (_entityLocomotive == null || !_startPosX.HasValue || !_startPosY.HasValue)
                 return;
@@ -110,13 +88,12 @@ namespace lab5678
             int width = _drawingWidth;
             int height = _drawingHeight;
 
-            // Перья и кисти
             using Pen blackPen = new Pen(Color.Black, 2);
             using Brush blackBrush = new SolidBrush(Color.Black);
             using Brush blueBrush = new SolidBrush(Color.LightBlue);
             using Brush bodyBrush = new SolidBrush(_entityLocomotive.BodyColor);
 
-            // Корпус локомотива (многоугольник)
+            // Корпус
             Point[] trainPoints = new Point[]
             {
                 new Point(x, y),
@@ -174,66 +151,17 @@ namespace lab5678
             };
             g.DrawPolygon(blackPen, decorPoints2);
 
-            // Колёса с учётом количества колёс в тележке
-            int wheelsCount = _entityLocomotive.WheelsPerTruck; // 2, 3 или 4
+            // Колёса
+            int wheelsCount = _entityLocomotive.WheelsPerTruck;
             DrawWheelsForTruck(g, blackPen, blackBrush, x, y, width, height, wheelsCount);
         }
 
-        /// <summary>
-        /// Вспомогательный метод для рисования колёс на одной тележке
-        /// </summary>
-        /// <param name="g">Graphics</param>
-        /// <param name="pen">Перо</param>
-        /// <param name="brush">Кисть</param>
-        /// <param name="startX">Начальная X-координата для левого колеса тележки</param>
-        /// <param name="baseY">Y-координата верха тележки (низ корпуса)</param>
-        /// <param name="wheelsCount">Количество колёс</param>
-        /// <param name="leftTruck">true – передняя тележка, false – задняя</param>
-        //private void DrawWheelsOnTruck(Graphics g, Pen pen, Brush brush, int startX, int baseY, int wheelsCount, bool leftTruck)
-        //{
-        //    int wheelDiameter = 15;
-        //    int spacing = 20; // расстояние между центрами колёс
-        //    int totalWidth = (wheelsCount - 1) * spacing;
-
-        //    // Определяем стартовую позицию для центрирования колёс относительно корпуса
-        //    int offsetX;
-        //    if (leftTruck)
-        //    {
-        //        offsetX = startX;
-        //    }
-        //    else
-        //    {
-        //        offsetX = startX - totalWidth;
-        //    }
-
-        //    // Рисуем "треугольники" подвески (как в исходном коде)
-        //    Point[] suspensionPoints = new Point[]
-        //    {
-        //        new Point(offsetX + 8, baseY),
-        //        new Point(offsetX + 8 + totalWidth / 2, baseY + 12),
-        //        new Point(offsetX + 8 + totalWidth, baseY),
-        //    };
-        //    g.FillPolygon(brush, suspensionPoints);
-
-        //    // Рисуем круги колёс
-        //    for (int i = 0; i < wheelsCount; i++)
-        //    {
-        //        int centerX = offsetX + 8 + i * spacing;
-        //        int wheelX = centerX - wheelDiameter / 2;
-        //        int wheelY = baseY + 5;
-        //        g.DrawEllipse(pen, wheelX, wheelY, wheelDiameter, wheelDiameter);
-        //    }
-        //}
-        private void DrawWheelsForTruck(Graphics g, Pen pen, Brush brush,
-                                        int x, int y, int width, int height,
-                                        int wheelsCount)
+        protected virtual void DrawWheelsForTruck(Graphics g, Pen pen, Brush brush,
+            int x, int y, int width, int height, int wheelsCount)
         {
-            // Передняя тележка (левая)
-            int frontTruckX = x + 10; // смещение от левого края корпуса
-            int truckY = y + height;  // верх тележки (низ корпуса)
-
-            // Задняя тележка (правая)
-            int rearTruckX = x + width - 56; // смещение от левого края корпуса
+            int frontTruckX = x + 10;
+            int truckY = y + height;
+            int rearTruckX = x + width - 56;
 
             switch (wheelsCount)
             {
@@ -249,12 +177,13 @@ namespace lab5678
                     DrawTruckWith4Wheels(g, pen, brush, frontTruckX, truckY);
                     DrawTruckWith4Wheels(g, pen, brush, rearTruckX, truckY);
                     break;
-                default: 
+                default:
                     DrawTruckWith2Wheels(g, pen, brush, frontTruckX, truckY);
                     DrawTruckWith2Wheels(g, pen, brush, rearTruckX, truckY);
                     break;
             }
         }
+
         private void DrawTruckWith2Wheels(Graphics g, Pen pen, Brush brush, int startX, int baseY)
         {
             Point[] suspension = new Point[]
@@ -264,10 +193,10 @@ namespace lab5678
                 new Point(startX + 32, baseY),
             };
             g.FillPolygon(brush, suspension);
-
             g.DrawEllipse(pen, startX + 1, baseY + 5, 15, 15);
             g.DrawEllipse(pen, startX + 23, baseY + 5, 15, 15);
         }
+
         private void DrawTruckWith3Wheels(Graphics g, Pen pen, Brush brush, int startX, int baseY)
         {
             Point[] suspension = new Point[]
@@ -277,11 +206,11 @@ namespace lab5678
                 new Point(startX + 40, baseY),
             };
             g.FillPolygon(brush, suspension);
-
             g.DrawEllipse(pen, startX - 6, baseY + 5, 15, 15);
             g.DrawEllipse(pen, startX + 13, baseY + 5, 15, 15);
             g.DrawEllipse(pen, startX + 32, baseY + 5, 15, 15);
         }
+
         private void DrawTruckWith4Wheels(Graphics g, Pen pen, Brush brush, int startX, int baseY)
         {
             Point[] suspension = new Point[]
@@ -291,7 +220,6 @@ namespace lab5678
                 new Point(startX + 49, baseY),
             };
             g.FillPolygon(brush, suspension);
-
             g.DrawEllipse(pen, startX - 10, baseY + 5, 15, 15);
             g.DrawEllipse(pen, startX + 7, baseY + 5, 15, 15);
             g.DrawEllipse(pen, startX + 24, baseY + 5, 15, 15);
