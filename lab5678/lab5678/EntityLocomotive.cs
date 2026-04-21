@@ -28,7 +28,7 @@ namespace lab5678
         public Color BodyColor { get; private set; }
 
         /// <summary>
-        /// Количество колёс в одной тележке (2, 3 или 4) – для усложнённой части
+        /// Количество колёс в одной тележке (2, 3 или 4)
         /// </summary>
         public int WheelsPerTruck { get; private set; }
 

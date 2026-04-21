@@ -53,7 +53,7 @@
             buttonRight.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             buttonRight.BackgroundImage = Properties.Resources.keyboard_right;
             buttonRight.BackgroundImageLayout = ImageLayout.Zoom;
-            buttonRight.Location = new Point(463, 267);
+            buttonRight.Location = new Point(840, 411);
             buttonRight.Name = "buttonRight";
             buttonRight.Size = new Size(30, 30);
             buttonRight.TabIndex = 1;
@@ -65,7 +65,7 @@
             buttonDown.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             buttonDown.BackgroundImage = Properties.Resources.keyboard_down;
             buttonDown.BackgroundImageLayout = ImageLayout.Zoom;
-            buttonDown.Location = new Point(344, 267);
+            buttonDown.Location = new Point(804, 411);
             buttonDown.Name = "buttonDown";
             buttonDown.Size = new Size(30, 30);
             buttonDown.TabIndex = 2;
@@ -77,7 +77,7 @@
             buttonUp.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             buttonUp.BackgroundImage = Properties.Resources.keyboard_up;
             buttonUp.BackgroundImageLayout = ImageLayout.Zoom;
-            buttonUp.Location = new Point(344, 222);
+            buttonUp.Location = new Point(804, 375);
             buttonUp.Name = "buttonUp";
             buttonUp.Size = new Size(30, 30);
             buttonUp.TabIndex = 3;
@@ -89,7 +89,7 @@
             buttonLeft.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             buttonLeft.BackgroundImage = Properties.Resources.keyboard_left;
             buttonLeft.BackgroundImageLayout = ImageLayout.Zoom;
-            buttonLeft.Location = new Point(212, 267);
+            buttonLeft.Location = new Point(768, 411);
             buttonLeft.Name = "buttonLeft";
             buttonLeft.Size = new Size(30, 30);
             buttonLeft.TabIndex = 4;
@@ -98,7 +98,7 @@
             // 
             // buttonCheckBorders
             // 
-            buttonCheckBorders.Location = new Point(23, 48);
+            buttonCheckBorders.Location = new Point(12, 12);
             buttonCheckBorders.Name = "buttonCheckBorders";
             buttonCheckBorders.Size = new Size(94, 29);
             buttonCheckBorders.TabIndex = 5;
@@ -109,7 +109,7 @@
             // buttonCreateLocomotive
             // 
             buttonCreateLocomotive.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
-            buttonCreateLocomotive.Location = new Point(23, 399);
+            buttonCreateLocomotive.Location = new Point(12, 412);
             buttonCreateLocomotive.Name = "buttonCreateLocomotive";
             buttonCreateLocomotive.Size = new Size(94, 29);
             buttonCreateLocomotive.TabIndex = 6;

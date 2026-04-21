@@ -176,8 +176,7 @@ namespace lab5678
 
             // Колёса с учётом количества колёс в тележке
             int wheelsCount = _entityLocomotive.WheelsPerTruck; // 2, 3 или 4
-            DrawWheelsOnTruck(g, blackPen, blackBrush, x + 10, y + height, wheelsCount, true);
-            DrawWheelsOnTruck(g, blackPen, blackBrush, x + width - 40, y + height, wheelsCount, false);
+            DrawWheelsForTruck(g, blackPen, blackBrush, x, y, width, height, wheelsCount);
         }
 
         /// <summary>
@@ -190,40 +189,113 @@ namespace lab5678
         /// <param name="baseY">Y-координата верха тележки (низ корпуса)</param>
         /// <param name="wheelsCount">Количество колёс</param>
         /// <param name="leftTruck">true – передняя тележка, false – задняя</param>
-        private void DrawWheelsOnTruck(Graphics g, Pen pen, Brush brush, int startX, int baseY, int wheelsCount, bool leftTruck)
+        //private void DrawWheelsOnTruck(Graphics g, Pen pen, Brush brush, int startX, int baseY, int wheelsCount, bool leftTruck)
+        //{
+        //    int wheelDiameter = 15;
+        //    int spacing = 20; // расстояние между центрами колёс
+        //    int totalWidth = (wheelsCount - 1) * spacing;
+
+        //    // Определяем стартовую позицию для центрирования колёс относительно корпуса
+        //    int offsetX;
+        //    if (leftTruck)
+        //    {
+        //        offsetX = startX;
+        //    }
+        //    else
+        //    {
+        //        offsetX = startX - totalWidth;
+        //    }
+
+        //    // Рисуем "треугольники" подвески (как в исходном коде)
+        //    Point[] suspensionPoints = new Point[]
+        //    {
+        //        new Point(offsetX + 8, baseY),
+        //        new Point(offsetX + 8 + totalWidth / 2, baseY + 12),
+        //        new Point(offsetX + 8 + totalWidth, baseY),
+        //    };
+        //    g.FillPolygon(brush, suspensionPoints);
+
+        //    // Рисуем круги колёс
+        //    for (int i = 0; i < wheelsCount; i++)
+        //    {
+        //        int centerX = offsetX + 8 + i * spacing;
+        //        int wheelX = centerX - wheelDiameter / 2;
+        //        int wheelY = baseY + 5;
+        //        g.DrawEllipse(pen, wheelX, wheelY, wheelDiameter, wheelDiameter);
+        //    }
+        //}
+        private void DrawWheelsForTruck(Graphics g, Pen pen, Brush brush,
+                                        int x, int y, int width, int height,
+                                        int wheelsCount)
         {
-            int wheelDiameter = 15;
-            int spacing = 20; // расстояние между центрами колёс
-            int totalWidth = (wheelsCount - 1) * spacing;
+            // Передняя тележка (левая)
+            int frontTruckX = x + 10; // смещение от левого края корпуса
+            int truckY = y + height;  // верх тележки (низ корпуса)
 
-            // Определяем стартовую позицию для центрирования колёс относительно корпуса
-            int offsetX;
-            if (leftTruck)
-            {
-                offsetX = startX;
-            }
-            else
-            {
-                offsetX = startX - totalWidth;
-            }
+            // Задняя тележка (правая)
+            int rearTruckX = x + width - 56; // смещение от левого края корпуса
 
-            // Рисуем "треугольники" подвески (как в исходном коде)
-            Point[] suspensionPoints = new Point[]
+            switch (wheelsCount)
             {
-                new Point(offsetX + 8, baseY),
-                new Point(offsetX + 8 + totalWidth / 2, baseY + 12),
-                new Point(offsetX + 8 + totalWidth, baseY),
+                case 2:
+                    DrawTruckWith2Wheels(g, pen, brush, frontTruckX, truckY);
+                    DrawTruckWith2Wheels(g, pen, brush, rearTruckX, truckY);
+                    break;
+                case 3:
+                    DrawTruckWith3Wheels(g, pen, brush, frontTruckX, truckY);
+                    DrawTruckWith3Wheels(g, pen, brush, rearTruckX, truckY);
+                    break;
+                case 4:
+                    DrawTruckWith4Wheels(g, pen, brush, frontTruckX, truckY);
+                    DrawTruckWith4Wheels(g, pen, brush, rearTruckX, truckY);
+                    break;
+                default: 
+                    DrawTruckWith2Wheels(g, pen, brush, frontTruckX, truckY);
+                    DrawTruckWith2Wheels(g, pen, brush, rearTruckX, truckY);
+                    break;
+            }
+        }
+        private void DrawTruckWith2Wheels(Graphics g, Pen pen, Brush brush, int startX, int baseY)
+        {
+            Point[] suspension = new Point[]
+            {
+                new Point(startX + 8, baseY),
+                new Point(startX + 20, baseY + 12),
+                new Point(startX + 32, baseY),
             };
-            g.FillPolygon(brush, suspensionPoints);
+            g.FillPolygon(brush, suspension);
 
-            // Рисуем круги колёс
-            for (int i = 0; i < wheelsCount; i++)
+            g.DrawEllipse(pen, startX + 1, baseY + 5, 15, 15);
+            g.DrawEllipse(pen, startX + 23, baseY + 5, 15, 15);
+        }
+        private void DrawTruckWith3Wheels(Graphics g, Pen pen, Brush brush, int startX, int baseY)
+        {
+            Point[] suspension = new Point[]
             {
-                int centerX = offsetX + 8 + i * spacing;
-                int wheelX = centerX - wheelDiameter / 2;
-                int wheelY = baseY + 5;
-                g.DrawEllipse(pen, wheelX, wheelY, wheelDiameter, wheelDiameter);
-            }
+                new Point(startX + 0, baseY),
+                new Point(startX + 20, baseY + 12),
+                new Point(startX + 40, baseY),
+            };
+            g.FillPolygon(brush, suspension);
+
+            g.DrawEllipse(pen, startX - 6, baseY + 5, 15, 15);
+            g.DrawEllipse(pen, startX + 13, baseY + 5, 15, 15);
+            g.DrawEllipse(pen, startX + 32, baseY + 5, 15, 15);
+        }
+        private void DrawTruckWith4Wheels(Graphics g, Pen pen, Brush brush, int startX, int baseY)
+        {
+            Point[] suspension = new Point[]
+            {
+                new Point(startX - 5, baseY),
+                new Point(startX + 22, baseY + 12),
+                new Point(startX + 49, baseY),
+            };
+            g.FillPolygon(brush, suspension);
+
+            g.DrawEllipse(pen, startX - 10, baseY + 5, 15, 15);
+            g.DrawEllipse(pen, startX + 7, baseY + 5, 15, 15);
+            g.DrawEllipse(pen, startX + 24, baseY + 5, 15, 15);
+            g.DrawEllipse(pen, startX + 41, baseY + 5, 15, 15);
         }
     }
 }
