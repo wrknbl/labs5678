@@ -2,15 +2,8 @@
 {
     partial class FormLocomotive
     {
-        /// <summary>
-        /// Required designer variable.
-        /// </summary>
         private System.ComponentModel.IContainer components = null;
 
-        /// <summary>
-        /// Clean up any resources being used.
-        /// </summary>
-        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
         protected override void Dispose(bool disposing)
         {
             if (disposing && (components != null))
@@ -20,12 +13,6 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
-        /// <summary>
-        /// Required method for Designer support - do not modify
-        /// the contents of this method with the code editor.
-        /// </summary>
         private void InitializeComponent()
         {
             pictureBoxLocomotive = new PictureBox();
@@ -40,9 +27,8 @@
             buttonStep = new Button();
             ((System.ComponentModel.ISupportInitialize)pictureBoxLocomotive).BeginInit();
             SuspendLayout();
-            // 
+
             // pictureBoxLocomotive
-            // 
             pictureBoxLocomotive.Dock = DockStyle.Fill;
             pictureBoxLocomotive.Location = new Point(0, 0);
             pictureBoxLocomotive.Name = "pictureBoxLocomotive";
@@ -50,9 +36,8 @@
             pictureBoxLocomotive.SizeMode = PictureBoxSizeMode.AutoSize;
             pictureBoxLocomotive.TabIndex = 0;
             pictureBoxLocomotive.TabStop = false;
-            // 
+
             // buttonRight
-            // 
             buttonRight.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             buttonRight.BackgroundImage = Properties.Resources.keyboard_right;
             buttonRight.BackgroundImageLayout = ImageLayout.Zoom;
@@ -62,9 +47,8 @@
             buttonRight.TabIndex = 1;
             buttonRight.UseVisualStyleBackColor = true;
             buttonRight.Click += buttonMove_Click;
-            // 
+
             // buttonDown
-            // 
             buttonDown.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             buttonDown.BackgroundImage = Properties.Resources.keyboard_down;
             buttonDown.BackgroundImageLayout = ImageLayout.Zoom;
@@ -74,9 +58,8 @@
             buttonDown.TabIndex = 2;
             buttonDown.UseVisualStyleBackColor = true;
             buttonDown.Click += buttonMove_Click;
-            // 
+
             // buttonUp
-            // 
             buttonUp.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             buttonUp.BackgroundImage = Properties.Resources.keyboard_up;
             buttonUp.BackgroundImageLayout = ImageLayout.Zoom;
@@ -86,9 +69,8 @@
             buttonUp.TabIndex = 3;
             buttonUp.UseVisualStyleBackColor = true;
             buttonUp.Click += buttonMove_Click;
-            // 
+
             // buttonLeft
-            // 
             buttonLeft.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
             buttonLeft.BackgroundImage = Properties.Resources.keyboard_left;
             buttonLeft.BackgroundImageLayout = ImageLayout.Zoom;
@@ -98,9 +80,8 @@
             buttonLeft.TabIndex = 4;
             buttonLeft.UseVisualStyleBackColor = true;
             buttonLeft.Click += buttonMove_Click;
-            // 
+
             // buttonCheckBorders
-            // 
             buttonCheckBorders.Location = new Point(12, 12);
             buttonCheckBorders.Name = "buttonCheckBorders";
             buttonCheckBorders.Size = new Size(168, 29);
@@ -108,9 +89,8 @@
             buttonCheckBorders.Text = "Проверка границ";
             buttonCheckBorders.UseVisualStyleBackColor = true;
             buttonCheckBorders.Click += buttonCheckBorders_Click;
-            // 
+
             // buttonCreateLocomotive
-            // 
             buttonCreateLocomotive.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
             buttonCreateLocomotive.Location = new Point(12, 412);
             buttonCreateLocomotive.Name = "buttonCreateLocomotive";
@@ -119,9 +99,8 @@
             buttonCreateLocomotive.Text = "Создать локомотив";
             buttonCreateLocomotive.UseVisualStyleBackColor = true;
             buttonCreateLocomotive.Click += buttonCreateLocomotive_Click;
-            // 
+
             // comboBoxTarget
-            // 
             comboBoxTarget.DropDownStyle = ComboBoxStyle.DropDownList;
             comboBoxTarget.FormattingEnabled = true;
             comboBoxTarget.Location = new Point(719, 12);
@@ -129,10 +108,8 @@
             comboBoxTarget.Size = new Size(151, 28);
             comboBoxTarget.TabIndex = 7;
             comboBoxTarget.SelectedIndexChanged += comboBoxTarget_SelectedIndexChanged;
-            comboBoxTarget.Items.AddRange(new object[] { "К центру", "К правому нижнему краю" });
-            // 
+
             // buttonCreateElectric
-            // 
             buttonCreateElectric.Location = new Point(186, 411);
             buttonCreateElectric.Name = "buttonCreateElectric";
             buttonCreateElectric.Size = new Size(168, 29);
@@ -140,9 +117,8 @@
             buttonCreateElectric.Text = "Создать электровоз";
             buttonCreateElectric.UseVisualStyleBackColor = true;
             buttonCreateElectric.Click += buttonCreateElectric_Click;
-            // 
+
             // buttonStep
-            // 
             buttonStep.Location = new Point(804, 46);
             buttonStep.Name = "buttonStep";
             buttonStep.Size = new Size(66, 29);
@@ -150,9 +126,8 @@
             buttonStep.Text = "Шаг";
             buttonStep.UseVisualStyleBackColor = true;
             buttonStep.Click += buttonStep_Click;
-            // 
+
             // FormLocomotive
-            // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(882, 453);
@@ -168,14 +143,11 @@
             Controls.Add(pictureBoxLocomotive);
             Name = "FormLocomotive";
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "FormLocomotive";
-            Click += buttonUp_Click;
+            Text = "Испытания локомотива";
             ((System.ComponentModel.ISupportInitialize)pictureBoxLocomotive).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
-
-        #endregion
 
         private PictureBox pictureBoxLocomotive;
         private Button buttonRight;
