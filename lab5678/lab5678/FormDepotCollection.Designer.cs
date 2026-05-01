@@ -30,6 +30,14 @@
         {
             pictureBoxDepot = new PictureBox();
             panelControls = new Panel();
+            maskedTextBoxNameComapny = new MaskedTextBox();
+            listBoxDepots = new ListBox();
+            buttonDeleteDepot = new Button();
+            buttonAddDepot = new Button();
+            radioButtonLinkedList = new RadioButton();
+            radioButtonList = new RadioButton();
+            radioButtonMassive = new RadioButton();
+            textBoxDepotName = new TextBox();
             maskedTextBoxPosition = new MaskedTextBox();
             buttonRefresh = new Button();
             buttonSendToTest = new Button();
@@ -53,30 +61,119 @@
             // 
             panelControls.Anchor = AnchorStyles.Top | AnchorStyles.Right;
             panelControls.BorderStyle = BorderStyle.FixedSingle;
+            panelControls.Controls.Add(maskedTextBoxNameComapny);
+            panelControls.Controls.Add(listBoxDepots);
+            panelControls.Controls.Add(buttonDeleteDepot);
+            panelControls.Controls.Add(buttonAddDepot);
+            panelControls.Controls.Add(radioButtonLinkedList);
+            panelControls.Controls.Add(radioButtonList);
+            panelControls.Controls.Add(radioButtonMassive);
+            panelControls.Controls.Add(textBoxDepotName);
             panelControls.Controls.Add(maskedTextBoxPosition);
             panelControls.Controls.Add(buttonRefresh);
             panelControls.Controls.Add(buttonSendToTest);
             panelControls.Controls.Add(buttonRemoveLocomotive);
             panelControls.Controls.Add(buttonAddElectricLocomotive);
             panelControls.Controls.Add(buttonAddLocomotive);
-            panelControls.Location = new Point(609, 0);
+            panelControls.Location = new Point(636, 0);
             panelControls.Name = "panelControls";
-            panelControls.Size = new Size(198, 450);
+            panelControls.Size = new Size(171, 626);
             panelControls.TabIndex = 1;
             panelControls.Tag = "Инструменты";
             // 
+            // maskedTextBoxNameComapny
+            // 
+            maskedTextBoxNameComapny.BackColor = SystemColors.Control;
+            maskedTextBoxNameComapny.BorderStyle = BorderStyle.None;
+            maskedTextBoxNameComapny.Location = new Point(3, 3);
+            maskedTextBoxNameComapny.Name = "maskedTextBoxNameComapny";
+            maskedTextBoxNameComapny.Size = new Size(160, 20);
+            maskedTextBoxNameComapny.TabIndex = 13;
+            maskedTextBoxNameComapny.Text = "Название компании:";
+            maskedTextBoxNameComapny.TextAlign = HorizontalAlignment.Center;
+            // 
+            // listBoxDepots
+            // 
+            listBoxDepots.FormattingEnabled = true;
+            listBoxDepots.Location = new Point(3, 154);
+            listBoxDepots.Name = "listBoxDepots";
+            listBoxDepots.Size = new Size(160, 104);
+            listBoxDepots.TabIndex = 12;
+            listBoxDepots.Click += ListBoxDepots_SelectedIndexChanged;
+            // 
+            // buttonDeleteDepot
+            // 
+            buttonDeleteDepot.Location = new Point(3, 264);
+            buttonDeleteDepot.Name = "buttonDeleteDepot";
+            buttonDeleteDepot.Size = new Size(160, 29);
+            buttonDeleteDepot.TabIndex = 11;
+            buttonDeleteDepot.Text = "Удалить депо";
+            buttonDeleteDepot.UseVisualStyleBackColor = true;
+            buttonDeleteDepot.Click += ButtonDeleteDepot_Click;
+            // 
+            // buttonAddDepot
+            // 
+            buttonAddDepot.Location = new Point(3, 119);
+            buttonAddDepot.Name = "buttonAddDepot";
+            buttonAddDepot.Size = new Size(160, 29);
+            buttonAddDepot.TabIndex = 10;
+            buttonAddDepot.Text = "Добавить депо";
+            buttonAddDepot.UseVisualStyleBackColor = true;
+            buttonAddDepot.Click += ButtonAddDepot_Click;
+            // 
+            // radioButtonLinkedList
+            // 
+            radioButtonLinkedList.AutoSize = true;
+            radioButtonLinkedList.Location = new Point(3, 89);
+            radioButtonLinkedList.Name = "radioButtonLinkedList";
+            radioButtonLinkedList.Size = new Size(160, 24);
+            radioButtonLinkedList.TabIndex = 9;
+            radioButtonLinkedList.TabStop = true;
+            radioButtonLinkedList.Text = "Связанный список";
+            radioButtonLinkedList.UseVisualStyleBackColor = true;
+            // 
+            // radioButtonList
+            // 
+            radioButtonList.AutoSize = true;
+            radioButtonList.Location = new Point(83, 59);
+            radioButtonList.Name = "radioButtonList";
+            radioButtonList.Size = new Size(80, 24);
+            radioButtonList.TabIndex = 8;
+            radioButtonList.TabStop = true;
+            radioButtonList.Text = "Список";
+            radioButtonList.UseVisualStyleBackColor = true;
+            // 
+            // radioButtonMassive
+            // 
+            radioButtonMassive.AutoSize = true;
+            radioButtonMassive.Location = new Point(3, 59);
+            radioButtonMassive.Name = "radioButtonMassive";
+            radioButtonMassive.Size = new Size(82, 24);
+            radioButtonMassive.TabIndex = 7;
+            radioButtonMassive.TabStop = true;
+            radioButtonMassive.Text = "Массив";
+            radioButtonMassive.UseVisualStyleBackColor = true;
+            // 
+            // textBoxDepotName
+            // 
+            textBoxDepotName.Location = new Point(3, 26);
+            textBoxDepotName.Name = "textBoxDepotName";
+            textBoxDepotName.Size = new Size(160, 27);
+            textBoxDepotName.TabIndex = 6;
+            // 
             // maskedTextBoxPosition
             // 
-            maskedTextBoxPosition.Location = new Point(3, 123);
+            maskedTextBoxPosition.Location = new Point(3, 437);
             maskedTextBoxPosition.Name = "maskedTextBoxPosition";
-            maskedTextBoxPosition.Size = new Size(186, 27);
+            maskedTextBoxPosition.Size = new Size(160, 27);
             maskedTextBoxPosition.TabIndex = 5;
+            maskedTextBoxPosition.MaskInputRejected += maskedTextBoxPosition_MaskInputRejected;
             // 
             // buttonRefresh
             // 
-            buttonRefresh.Location = new Point(3, 416);
+            buttonRefresh.Location = new Point(3, 579);
             buttonRefresh.Name = "buttonRefresh";
-            buttonRefresh.Size = new Size(186, 29);
+            buttonRefresh.Size = new Size(160, 29);
             buttonRefresh.TabIndex = 4;
             buttonRefresh.Text = "Обновить";
             buttonRefresh.UseVisualStyleBackColor = true;
@@ -84,9 +181,9 @@
             // 
             // buttonSendToTest
             // 
-            buttonSendToTest.Location = new Point(3, 381);
+            buttonSendToTest.Location = new Point(3, 544);
             buttonSendToTest.Name = "buttonSendToTest";
-            buttonSendToTest.Size = new Size(186, 29);
+            buttonSendToTest.Size = new Size(160, 29);
             buttonSendToTest.TabIndex = 3;
             buttonSendToTest.Text = "Передать в тесты";
             buttonSendToTest.UseVisualStyleBackColor = true;
@@ -94,9 +191,9 @@
             // 
             // buttonRemoveLocomotive
             // 
-            buttonRemoveLocomotive.Location = new Point(3, 156);
+            buttonRemoveLocomotive.Location = new Point(3, 470);
             buttonRemoveLocomotive.Name = "buttonRemoveLocomotive";
-            buttonRemoveLocomotive.Size = new Size(186, 29);
+            buttonRemoveLocomotive.Size = new Size(160, 50);
             buttonRemoveLocomotive.TabIndex = 2;
             buttonRemoveLocomotive.Text = "Удалить по номеру";
             buttonRemoveLocomotive.UseVisualStyleBackColor = true;
@@ -104,9 +201,9 @@
             // 
             // buttonAddElectricLocomotive
             // 
-            buttonAddElectricLocomotive.Location = new Point(3, 38);
+            buttonAddElectricLocomotive.Location = new Point(3, 377);
             buttonAddElectricLocomotive.Name = "buttonAddElectricLocomotive";
-            buttonAddElectricLocomotive.Size = new Size(186, 29);
+            buttonAddElectricLocomotive.Size = new Size(160, 54);
             buttonAddElectricLocomotive.TabIndex = 1;
             buttonAddElectricLocomotive.Text = "Добавить электровоз";
             buttonAddElectricLocomotive.UseVisualStyleBackColor = true;
@@ -114,14 +211,13 @@
             // 
             // buttonAddLocomotive
             // 
-            buttonAddLocomotive.Location = new Point(3, 3);
+            buttonAddLocomotive.Location = new Point(3, 314);
             buttonAddLocomotive.Name = "buttonAddLocomotive";
-            buttonAddLocomotive.Size = new Size(186, 29);
+            buttonAddLocomotive.Size = new Size(160, 57);
             buttonAddLocomotive.TabIndex = 0;
             buttonAddLocomotive.Text = "Добавить локомотив";
             buttonAddLocomotive.UseVisualStyleBackColor = true;
             buttonAddLocomotive.Click += ButtonAddLocomotive_Click;
-            buttonAddLocomotive.MouseCaptureChanged += buttonAddLocomotive_MouseCaptureChanged;
             // 
             // FormDepotCollection
             // 
@@ -148,5 +244,13 @@
         private Button buttonRemoveLocomotive;
         private Button buttonAddElectricLocomotive;
         private Button buttonAddLocomotive;
+        private Button buttonDeleteDepot;
+        private Button buttonAddDepot;
+        private RadioButton radioButtonLinkedList;
+        private RadioButton radioButtonList;
+        private RadioButton radioButtonMassive;
+        private TextBox textBoxDepotName;
+        private ListBox listBoxDepots;
+        private MaskedTextBox maskedTextBoxNameComapny;
     }
 }

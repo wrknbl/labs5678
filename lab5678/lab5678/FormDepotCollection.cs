@@ -9,30 +9,74 @@ namespace lab5678
 {
     public partial class FormDepotCollection : Form
     {
-        private AbstractDepot _depot;
+        private readonly StorageDepots _storage = new();
+        private AbstractDepot? _currentDepot;
 
         public FormDepotCollection()
         {
             InitializeComponent();
-            _depot = new LocomotiveDepot(pictureBoxDepot.Width, pictureBoxDepot.Height,
-                new MassiveGenericObjects<DrawingLocomotive>());
         }
 
-        private void ButtonAddLocomotive_Click(object sender, EventArgs e)
+        private void ButtonAddDepot_Click(object sender, EventArgs e)
         {
-            CreateAndAddLocomotive(false);
+            string name = textBoxDepotName.Text.Trim();
+            if (string.IsNullOrEmpty(name))
+            {
+                MessageBox.Show("Введите имя депо", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            CollectionType colType = CollectionType.Massive;
+            if (radioButtonList.Checked) colType = CollectionType.List;
+            else if (radioButtonLinkedList.Checked) colType = CollectionType.LinkedList;
+
+            _storage.AddDepot(name, colType, pictureBoxDepot.Width, pictureBoxDepot.Height);
+            RefreshListBoxItems();
         }
 
-        private void ButtonAddElectricLocomotive_Click(object sender, EventArgs e)
+        private void ButtonDeleteDepot_Click(object sender, EventArgs e)
         {
-            CreateAndAddLocomotive(true);
+            if (listBoxDepots.SelectedItem is not string selectedName) return;
+            if (MessageBox.Show($"Удалить депо \"{selectedName}\"?", "Подтверждение",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
+                return;
+
+            _storage.DelDepot(selectedName);
+            if (_currentDepot == _storage[selectedName])
+                _currentDepot = null;
+
+            RefreshListBoxItems();
+            pictureBoxDepot.Image = null;
         }
+
+        private void ListBoxDepots_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (listBoxDepots.SelectedItem is not string selectedName) return;
+            _currentDepot = _storage[selectedName];
+            if (_currentDepot != null)
+                pictureBoxDepot.Image = _currentDepot.Show();
+        }
+
+        private void RefreshListBoxItems()
+        {
+            listBoxDepots.Items.Clear();
+            foreach (var key in _storage.StorageKeys)
+                listBoxDepots.Items.Add(key);
+        }
+
+        private void ButtonAddLocomotive_Click(object sender, EventArgs e) => CreateAndAddLocomotive(false);
+        private void ButtonAddElectricLocomotive_Click(object sender, EventArgs e) => CreateAndAddLocomotive(true);
 
         private void CreateAndAddLocomotive(bool isElectric)
         {
+            if (_currentDepot == null)
+            {
+                MessageBox.Show("Сначала выберите или создайте депо", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             Random rnd = new Random();
             Color bodyColor = ChooseColor(rnd);
-
             int speed = rnd.Next(100, 300);
             double weight = rnd.Next(1000, 3000);
             int wheels = rnd.Next(2, 5);
@@ -45,17 +89,15 @@ namespace lab5678
             else
             {
                 Color additionalColor = ChooseColor(rnd);
-                bool hasPantograph = rnd.Next(2) == 1;
-                bool hasBattery = rnd.Next(2) == 1;
+                bool pantograph = rnd.Next(2) == 1;
+                bool battery = rnd.Next(2) == 1;
                 locomotive = new DrawingElectricLocomotive(speed, weight, bodyColor, wheels,
-                    additionalColor, hasPantograph, hasBattery);
+                    additionalColor, pantograph, battery);
             }
 
-            if (locomotive == null) return;
-
-            _depot = _depot + locomotive;
+            _currentDepot = _currentDepot + locomotive;
             MessageBox.Show("Объект добавлен");
-            pictureBoxDepot.Image = _depot.Show();
+            pictureBoxDepot.Image = _currentDepot.Show();
         }
 
         private Color ChooseColor(Random rnd)
@@ -68,16 +110,16 @@ namespace lab5678
 
         private void ButtonRemoveLocomotive_Click(object sender, EventArgs e)
         {
-            if (string.IsNullOrEmpty(maskedTextBoxPosition.Text))
-                return;
-            if (MessageBox.Show("Удалить объект?", "Удаление", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.No)
+            if (_currentDepot == null) return;
+            if (string.IsNullOrEmpty(maskedTextBoxPosition.Text)) return;
+            if (MessageBox.Show("Удалить объект?", "Удаление", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                 return;
 
             if (int.TryParse(maskedTextBoxPosition.Text, out int pos))
             {
-                _depot = _depot - pos;
+                _currentDepot = _currentDepot - pos;
                 MessageBox.Show("Объект удалён");
-                pictureBoxDepot.Image = _depot.Show();
+                pictureBoxDepot.Image = _currentDepot.Show();
             }
             else
             {
@@ -87,7 +129,8 @@ namespace lab5678
 
         private void ButtonSendToTest_Click(object sender, EventArgs e)
         {
-            DrawingLocomotive? loco = _depot.GetRandomObject();
+            if (_currentDepot == null) return;
+            DrawingLocomotive? loco = _currentDepot.GetRandomObject();
             if (loco == null)
             {
                 MessageBox.Show("Нет объектов для передачи");
@@ -100,10 +143,11 @@ namespace lab5678
 
         private void ButtonRefresh_Click(object sender, EventArgs e)
         {
-            pictureBoxDepot.Image = _depot.Show();
+            if (_currentDepot != null)
+                pictureBoxDepot.Image = _currentDepot.Show();
         }
 
-        private void buttonAddLocomotive_MouseCaptureChanged(object sender, EventArgs e)
+        private void maskedTextBoxPosition_MaskInputRejected(object sender, MaskInputRejectedEventArgs e)
         {
 
         }

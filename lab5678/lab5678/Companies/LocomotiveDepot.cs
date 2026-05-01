@@ -18,7 +18,7 @@ namespace lab5678.Companies
         protected override void DrawBackground(Graphics g)
         {
             using Pen pen = new Pen(Color.Gray, 1);
-            int cols = _pictureWidth / _placeSizeWidth;
+            int cols = (_pictureWidth - 100) / _placeSizeWidth;
             int rows = _pictureHeight / _placeSizeHeight;
 
             for (int i = 0; i <= cols; i++)
@@ -29,7 +29,7 @@ namespace lab5678.Companies
 
         protected override void DrawObjects(Graphics g)
         {
-            int cols = _pictureWidth / _placeSizeWidth;
+            int cols = (_pictureWidth - 100) / _placeSizeWidth;
             int rows = _pictureHeight / _placeSizeHeight;
             int index = 0;
 
